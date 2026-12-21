@@ -48,7 +48,7 @@ describe('API - Carrinhos', () => {
   });
 
   // Localizar um produto com estoque disponível
-  function getAvailableProduct() {
+  function getAvailableProduct() { 
     return ProductService.list().then((productsResponse) => {
       expect(productsResponse.status).to.eq(200);
 
@@ -68,8 +68,8 @@ describe('API - Carrinhos', () => {
   }
 
   // Criar carrinho para o usuário autenticado
-  function createCart(productId) {
-    const cart = CartFactory.create(productId);
+  function createCart(productId, quantity = 1) {
+    const cart = CartFactory.create(productId, quantity);
 
     return CartService.create(cart, token).then((cartResponse) => {
       expect(cartResponse.status).to.eq(201);
@@ -141,4 +141,36 @@ describe('API - Carrinhos', () => {
           .to.eq(initialStock);
       });
   });
+
+  it('API-003 - deve buscar um carrinho pelo ID', () => {
+  let productId;
+
+  const expectedQuantity = 2;
+
+  return getAvailableProduct()
+    .then((product) => {
+        productId = product._id;
+
+        return createCart(productId, expectedQuantity);
+    })
+    .then((cartResponse) => {
+        const cartId = cartResponse.body._id;
+
+        return CartService.getById(cartId).then((getResponse) => {
+            expect(getResponse.status).to.eq(200);
+
+            expect(getResponse.body._id).to.eq(cartId);
+
+            expect(getResponse.body.produtos)
+            .to.be.an('array')
+            .and.not.be.empty;
+
+            expect(getResponse.body.produtos[0].idProduto)
+            .to.eq(productId);
+
+            expect(getResponse.body.produtos[0].quantidade)
+            .to.eq(expectedQuantity);
+            });
+        });
+    });
 });
