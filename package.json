@@ -1,0 +1,25 @@
+{
+  "name": "abi-teste-tecnico",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abas0/abi-teste-tecnico.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/abas0/abi-teste-tecnico/issues"
+  },
+  "homepage": "https://github.com/abas0/abi-teste-tecnico#readme",
+  "devDependencies": {
+    "cypress": "^16.6.0",
+    "dotenv": "^18.0.10"
+  }
+}
