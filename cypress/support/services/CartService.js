@@ -18,14 +18,24 @@ class CartService {
   }
 
   static cancel(token) {
-  return cy.request({
-    method: 'DELETE',
-    url: `${Cypress.expose('apiUrl')}/carrinhos/cancelar-compra`,
-    headers: {
-      Authorization: token
+    return cy.request({
+        method: 'DELETE',
+        url: `${Cypress.expose('apiUrl')}/carrinhos/cancelar-compra`,
+        headers: {
+            Authorization: token
+            }
+        });
     }
-  });
-}
+
+    static finish(token) {
+        return cy.request({
+            method: 'DELETE',
+            url: `${Cypress.expose('apiUrl')}/carrinhos/concluir-compra`,
+            headers: {
+            Authorization: token
+            }
+        });
+    }
 }
 
 export default CartService;
