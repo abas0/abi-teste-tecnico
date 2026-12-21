@@ -7,10 +7,10 @@ module.exports = defineConfig({
     baseUrl: process.env.FRONT_URL,
     specPattern: 'cypress/e2e/**/*.cy.js',
     supportFile: 'cypress/support/e2e.js',
-    testIsolation: true,
+    testIsolation: true
+  },
 
-    env: {
-      apiUrl: process.env.API_URL
-    }
+  expose: {
+    apiUrl: process.env.API_URL
   }
 });
