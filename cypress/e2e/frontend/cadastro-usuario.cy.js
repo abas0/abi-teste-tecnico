@@ -31,11 +31,12 @@ describe('Frontend - Cadastro de usuário', () => {
 
     cy.wait('@cadastroUsuario').then(({ response }) => {
       expect(response.statusCode).to.eq(201);
+      expect(response.body._id).to.exist;
       userId = response.body._id;
     });
 
     cadastroPage.validarMensagemSucesso();
 
-    cy.url().should('eq', 'https://front.serverest.dev/home');
+    cy.url().should('eq', `${Cypress.config('baseUrl')}/home`);
   });
 });

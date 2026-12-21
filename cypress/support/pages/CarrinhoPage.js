@@ -1,14 +1,18 @@
 
-class CarrinhoPage {
-  elements = {
-    nomeProduto: () =>
-      cy.get('[data-testid="shopping-cart-product-name"]')
-  };
+const SELECTORS = {
+    nomeProduto: '[data-testid="shopping-cart-product-name"]'
+};
 
-  validarProdutoNaLista(productName) {
-    this.elements.nomeProduto()
-      .should('have.text', `Produto:${productName}`);
-  }
+class CarrinhoPage {
+    elements = {
+        nomeProduto: () =>
+            cy.get(SELECTORS.nomeProduto)
+    };
+
+    validarProdutoNaLista(productName) {
+        return this.elements.nomeProduto()
+            .should('have.text', `Produto:${productName}`);
+    }
 }
 
 export default CarrinhoPage;

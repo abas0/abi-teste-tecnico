@@ -1,42 +1,58 @@
+
+const SELECTORS = {
+    nomeInput: '[data-testid="nome"]',
+    emailInput: '[data-testid="email"]',
+    senhaInput: '[data-testid="password"]',
+    cadastrarButton: '[data-testid="cadastrar"]',
+    mensagemSucesso: 'Cadastro realizado com sucesso'
+};
+
 class CadastroPage {
-  elements = {
-    nomeInput: () => cy.get('[data-testid="nome"]'),
-    emailInput: () => cy.get('[data-testid="email"]'),
-    senhaInput: () => cy.get('[data-testid="password"]'),
-    cadastrarButton: () => cy.get('[data-testid="cadastrar"]')
-  };
+    elements = {
+        nomeInput: () =>
+            cy.get(SELECTORS.nomeInput),
 
-  preencherNome(nome) {
-    this.elements.nomeInput().type(nome);
-  }
+        emailInput: () =>
+            cy.get(SELECTORS.emailInput),
 
-  preencherEmail(email) {
-    this.elements.emailInput().type(email);
-  }
+        senhaInput: () =>
+            cy.get(SELECTORS.senhaInput),
 
-  preencherSenha(senha) {
-    this.elements.senhaInput().type(senha);
-  }
+        cadastrarButton: () =>
+            cy.get(SELECTORS.cadastrarButton)
+    };
 
-  clicarCadastrar() {
-    this.elements.cadastrarButton().click();
-  }
+    preencherNome(nome) {
+        return this.elements.nomeInput().type(nome);
+    }
 
-  preencherFormulario(usuario) {
-    this.preencherNome(usuario.nome);
-    this.preencherEmail(usuario.email);
-    this.preencherSenha(usuario.password);
-  }
+    preencherEmail(email) {
+        return this.elements.emailInput().type(email);
+    }
 
-  cadastrarUsuario(usuario) {
-    this.preencherFormulario(usuario);
-    this.clicarCadastrar();
-  }
+    preencherSenha(senha) {
+        return this.elements.senhaInput().type(senha);
+    }
 
-  validarMensagemSucesso() {
-    cy.contains('Cadastro realizado com sucesso')
-      .should('be.visible');
-  }
+    clicarCadastrar() {
+        return this.elements.cadastrarButton().click();
+    }
+
+    preencherFormulario(usuario) {
+        return this.preencherNome(usuario.nome)
+            .then(() => this.preencherEmail(usuario.email))
+            .then(() => this.preencherSenha(usuario.password));
+    }
+
+    cadastrarUsuario(usuario) {
+        return this.preencherFormulario(usuario)
+            .then(() => this.clicarCadastrar());
+    }
+
+    validarMensagemSucesso() {
+        return cy.contains(SELECTORS.mensagemSucesso)
+            .should('be.visible');
+    }
 }
 
 export default CadastroPage;

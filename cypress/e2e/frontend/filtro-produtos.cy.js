@@ -1,20 +1,51 @@
+
 import HomePage from '../../support/pages/HomePage';
+import LoginPage from '../../support/pages/LoginPage';
+
+import UserFactory from '../../support/factories/UserFactory';
+import UserService from '../../support/services/UserService';
 import ProductService from '../../support/services/ProductService';
 
 describe('Frontend - Filtro de produtos', () => {
-  const homePage = new HomePage();
+    const homePage = new HomePage();
+    const loginPage = new LoginPage();
 
-  it('FE-003 - deve filtrar produtos pelo nome', () => {
-    ProductService.list().then(({ body }) => {
-      const product = body.produtos[0];
+    let user;
+    let userId;
 
-      expect(product, 'produto cadastrado para pesquisa').to.exist;
+    beforeEach(() => {
+        user = UserFactory.create();
+        userId = null;
 
-      homePage.pesquisarProduto(product.nome);
+        return UserService.create(user).then(({ body }) => {
+            expect(body._id, 'ID do usuário criado').to.exist;
 
-      cy.get('.card-title')
-        .should('be.visible')
-        .and('contain.text', product.nome);
+            userId = body._id;
+
+            loginPage.acessar();
+            loginPage.realizarLogin(user.email, user.password);
+        });
     });
-  });
+
+    afterEach(() => {
+        if (userId) {
+            return UserService.delete(userId);
+        }
+    });
+
+    it('FE-003 - deve filtrar produtos pelo nome', () => {
+        ProductService.list().then(({ body }) => {
+            expect(body.produtos, 'lista de produtos retornada pela API')
+                .to.be.an('array')
+                .and.not.be.empty;
+
+            const product = body.produtos[0];
+
+            homePage.pesquisarProduto(product.nome);
+
+            cy.get('.card-title')
+                .should('be.visible')
+                .and('contain.text', product.nome);
+        });
+    });
 });
