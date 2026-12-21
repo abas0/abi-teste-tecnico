@@ -4,23 +4,38 @@ import UserFactory from '../../support/factories/UserFactory';
 import UserService from '../../support/services/UserService';
 
 describe('Frontend - Cadastro de usuário', () => {
-    const loginPage = new LoginPage();
-    const cadastroPage = new CadastroPage();
-    let user;
+  const loginPage = new LoginPage();
+  const cadastroPage = new CadastroPage();
 
-    beforeEach(() => {
-        user = UserFactory.create();
+  let user;
+  let userId;
+
+  beforeEach(() => {
+    user = UserFactory.create();
+    userId = null;
+  });
+
+  afterEach(() => {
+    if (userId) {
+      return UserService.delete(userId);
+    }
+  });
+
+  it('FE-001 - deve cadastrar um usuário com sucesso', () => {
+    loginPage.acessar();
+    loginPage.clicarCadastrar();
+
+    cy.intercept('POST', '**/usuarios').as('cadastroUsuario');
+
+    cadastroPage.cadastrarUsuario(user);
+
+    cy.wait('@cadastroUsuario').then(({ response }) => {
+      expect(response.statusCode).to.eq(201);
+      userId = response.body._id;
     });
 
-    it('FE-001 - deve cadastrar um usuário com sucesso', () => {
-        loginPage.acessar();
+    cadastroPage.validarMensagemSucesso();
 
-        loginPage.clicarCadastrar();
-
-        cadastroPage.cadastrarUsuario(user);
-
-        cadastroPage.validarMensagemSucesso();
-
-        cy.url().should('eq', 'https://front.serverest.dev/home');
-    });
+    cy.url().should('eq', 'https://front.serverest.dev/home');
+  });
 });
