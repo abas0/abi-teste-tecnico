@@ -1,13 +1,18 @@
 
 class HomePage {
-  elements = {
+    elements = {
     adicionarNaListaButton: () =>
-      cy.get('[data-testid="adicionarNaLista"]'),
+        cy.get('[data-testid="adicionarNaLista"]'),
 
     nomeProduto: () =>
-      cy.get('.card-title')
-  };
+        cy.get('.card-title'),
 
+    pesquisarInput: () =>
+        cy.get('[data-testid="pesquisar"]'),
+
+    pesquisarButton: () =>
+        cy.get('[data-testid="botaoPesquisar"]')
+    };
 
     adicionarPrimeiroProdutoALista() {
     return this.elements.adicionarNaListaButton()
@@ -26,6 +31,11 @@ class HomePage {
             return productName;
             });
         });
+    }
+
+    pesquisarProduto(productName) {
+        this.elements.pesquisarInput().clear().type(productName);
+        this.elements.pesquisarButton().click();
     }
 
 }
